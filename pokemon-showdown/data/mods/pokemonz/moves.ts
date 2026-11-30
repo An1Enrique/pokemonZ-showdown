@@ -1577,6 +1577,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 	corazonroto: {
 		num: -1078,
 		accuracy: 100,
+		alwaysHit: true,
 		basePower: 1,
 		category: 'Physical',
 		name: 'Corazón Roto',

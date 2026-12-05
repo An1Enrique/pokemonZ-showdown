@@ -7,6 +7,13 @@ function canEvolveTwice(species: any, dex: any): boolean {
 }
 
 export const Items: import('../../../sim/dex-items').ModdedItemDataTable = {
+	floatstone: {
+		inherit: true,
+		shortDesc: 'Reduce a la mitad el peso del Pokémon y aumenta su Velocidad un 25%.',
+		onModifySpe() {
+			return this.chainModify(1.25);
+		},
+	},
 	kinglerita: {
 		num: 615,
 		name: 'Kinglerita',

@@ -955,9 +955,9 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		flags: {"contact":1,"protect":1,"mirror":1,"metronome":1},
 		target: 'normal',
 		type: 'Steel',
-		desc: 'Aprisiona al objetivo de cuatro a cinco turnos.',
-		shortDesc: 'Aprisiona al objetivo de cuatro a cinco turnos.',
-		volatileStatus: 'trapped',
+		desc: 'Aprisiona al objetivo y le inflige daño al final de cada turno durante cuatro a cinco turnos. El efecto termina si el usuario abandona el combate.',
+		shortDesc: 'Atrapa y daña al objetivo durante 4-5 turnos.',
+		volatileStatus: 'partiallytrapped',
 	},
 	rompehielos: {
 		num: -1039,

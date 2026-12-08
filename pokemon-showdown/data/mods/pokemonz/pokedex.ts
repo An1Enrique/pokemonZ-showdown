@@ -4528,6 +4528,10 @@ export const Pokedex: import('../../../sim/dex-species').ModdedSpeciesDataTable 
 		inherit: true,
 		evos: ["Lilligant","Lilligant-Hisui","Lilligant-Kalos"],
 	},
+	wugtrio: {
+		inherit: true,
+		types: ["Water", "Ground"],
+	},
 	farfetchdgalar: {
 		inherit: true,
 		evos: ["Sirfetch’d","Sirfetch’d-Kalos"],

@@ -955,9 +955,9 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		flags: {"contact":1,"protect":1,"mirror":1,"metronome":1},
 		target: 'normal',
 		type: 'Steel',
-		desc: 'Aprisiona al objetivo de cuatro a cinco turnos.',
-		shortDesc: 'Aprisiona al objetivo de cuatro a cinco turnos.',
-		volatileStatus: 'trapped',
+		desc: 'Aprisiona al objetivo y le inflige daño al final de cada turno durante cuatro a cinco turnos. El efecto termina si el usuario abandona el combate.',
+		shortDesc: 'Atrapa y daña al objetivo durante 4-5 turnos.',
+		volatileStatus: 'partiallytrapped',
 	},
 	rompehielos: {
 		num: -1039,
@@ -1423,8 +1423,17 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		flags: {"protect":1,"mirror":1,"bullet":1,"metronome":1},
 		target: 'normal',
 		type: 'Water',
-		desc: 'Lanza un huevo mágico al objetivo, después hace un movimiento al azar entre una selección.',
-		shortDesc: 'Lanza un huevo mágico al objetivo, después hace un movimiento al azar entre una ',
+		desc: 'Si el golpe de Agua acierta, usa un ataque físico o especial de tipo Psíquico al azar contra el mismo objetivo.',
+		shortDesc: 'Tras acertar, usa un ataque de tipo Psíquico al azar.',
+		callsMove: true,
+		onAfterMoveSecondarySelf(source, target, move) {
+			if (!source.hp || !target?.hp || !move.hitTargets?.includes(target)) return;
+			const attacks = this.dex.moves.all().filter(attack =>
+				attack.type === 'Psychic' && attack.category !== 'Status' &&
+				!attack.flags['futuremove'] && !attack.isZ && !attack.isMax && !attack.isNonstandard
+			);
+			if (attacks.length) this.actions.useMoveInner(this.sample(attacks), source, { target });
+		},
 	},
 	milflechas: {
 		num: -1069,
@@ -1577,6 +1586,7 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 	corazonroto: {
 		num: -1078,
 		accuracy: 100,
+		alwaysHit: true,
 		basePower: 1,
 		category: 'Physical',
 		name: 'Corazón Roto',

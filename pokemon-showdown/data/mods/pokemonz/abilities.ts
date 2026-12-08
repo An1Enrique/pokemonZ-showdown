@@ -1,4 +1,17 @@
 export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTable = {
+	flowergift: {
+		inherit: true,
+		onAllyModifyAtk(atk, pokemon) {
+			if (['sunnyday', 'desolateland'].includes(pokemon.effectiveWeather())) {
+				return this.chainModify(1.5);
+			}
+		},
+		onAllyModifySpD(spd, pokemon) {
+			if (['sunnyday', 'desolateland'].includes(pokemon.effectiveWeather())) {
+				return this.chainModify(1.5);
+			}
+		},
+	},
 	coleoptero: {
 		num: -1001,
 		name: 'Coleóptero',

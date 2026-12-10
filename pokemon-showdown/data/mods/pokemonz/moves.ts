@@ -280,6 +280,21 @@ export const Moves: import('../../../sim/dex-moves').ModdedMoveDataTable = {
 		inherit: true,
 		accuracy: 100,
 		type: 'Ice',
+		desc: '40% de probabilidad de atacar con 90 de potencia, 30% con 140 y 10% con 200. El 20% restante cura al objetivo 1/4 de sus PS máximos, redondeado hacia abajo.',
+		shortDesc: '90 (40%), 140 (30%) o 200 (10%) de potencia, o cura 1/4 de los PS máximos del objetivo (20%).',
+		onModifyMove(move) {
+			const roll = this.random(10);
+			if (roll < 2) {
+				move.heal = [1, 4];
+				move.infiltrates = true;
+			} else if (roll < 6) {
+				move.basePower = 90;
+			} else if (roll < 9) {
+				move.basePower = 140;
+			} else {
+				move.basePower = 200;
+			}
+		},
 	},
 	planchavoltaica: {
 		num: -1005,
